@@ -1,0 +1,29 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Logs and generated outputs
+logs/
+*.log
+
+# Clinical/source data and prediction outputs can contain patient text.
+data/
+results/predictions_*.csv
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/

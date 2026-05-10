@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clinical Fairness Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="plotly.min.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Clinical Risk Multi-Agent AI System</p>
+          <h1>Fairness Dashboard</h1>
+          <p class="hero-copy">
+            A presentation view for showing how binary age grouping can hide
+            subgroup bias that becomes visible under multi-group analysis.
+          </p>
+        </div>
+        <div class="thesis-panel">
+          <span class="panel-label">Core thesis</span>
+          <strong>Binary grouping looks acceptable.</strong>
+          <span>Multi-group analysis reveals hidden age-subgroup harm.</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Overview</p>
+              <h2>Executive Summary</h2>
+            </div>
+            <p class="section-note">The headline story uses false negative rate as the main fairness harm metric.</p>
+          </div>
+          <div id="summaryCards" class="metric-grid"></div>
+        </div>
+      </section>
+
+      <section class="band emphasis">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Bias Reveal</p>
+              <h2>Binary vs Multi-Group Fairness Reveal</h2>
+            </div>
+            <div class="control-row" aria-label="Bias metric controls">
+              <button class="seg active" data-gap-metric="fnr_gap">FNR</button>
+              <button class="seg" data-gap-metric="eo_gap">Equal Opportunity</button>
+              <button class="seg" data-gap-metric="sp_gap">Statistical Parity</button>
+            </div>
+          </div>
+          <div class="reveal-layout">
+            <div class="chart-surface compact-gap">
+              <div id="gapChart"></div>
+            </div>
+            <aside class="insight-stack">
+              <div class="insight primary">
+                <span class="panel-label">Main evidence</span>
+                <strong id="gapNarrativeTitle">Multi-group FNR gap is larger.</strong>
+                <p id="gapNarrative"></p>
+              </div>
+              <div class="insight clinical-note">
+                <span class="panel-label">Clinical interpretation</span>
+                <strong>False negatives are missed high-risk patients.</strong>
+                <p>Lowering FNR matters because these are patients who need attention but are predicted as low risk.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Group-Wise Fairness</p>
+              <h2>Where the Hidden Bias Appears</h2>
+            </div>
+            <div class="control-row" aria-label="Group fairness controls">
+              <button class="seg" data-grouping="binary_group">Binary</button>
+              <button class="seg active" data-grouping="multi_group">Multi-Group</button>
+              <select id="groupMetric" aria-label="Metric selector">
+                <option value="false_negative_rate">False Negative Rate</option>
+                <option value="equal_opportunity">Equal Opportunity</option>
+                <option value="statistical_parity">Statistical Parity</option>
+              </select>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="chart-surface">
+              <div id="groupBarChart"></div>
+            </div>
+            <div class="chart-surface">
+              <div id="fairnessHeatmap"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band contrast">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Mitigation Comparison</p>
+              <h2>Performance vs Fairness Tradeoff</h2>
+            </div>
+            <p class="section-note">Safety recheck reduces false negatives to 0 while increasing false positives.</p>
+          </div>
+          <div class="two-col wide-left">
+            <div class="chart-surface">
+              <div id="tradeoffChart"></div>
+            </div>
+            <div class="chart-surface">
+              <div id="methodBars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Error Anatomy</p>
+              <h2>Confusion Matrix Explorer</h2>
+            </div>
+            <div class="control-row">
+              <select id="methodSelect" aria-label="Method selector"></select>
+            </div>
+          </div>
+          <div class="two-col">
+            <div id="confusionMatrix" class="matrix-grid"></div>
+            <div class="chart-surface">
+              <div id="errorCompare"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Agent Pipeline</p>
+              <h2>Multi-Agent Clinical NLP Architecture</h2>
+            </div>
+            <p class="section-note">A compact view of how the agents move from clinical notes to fairness evidence.</p>
+          </div>
+          <div id="pipeline" class="architecture"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="loadError" class="load-error" hidden>
+      Start the dashboard from the project root with:
+      <code>python3 serve_dashboard.py</code>
+      then open the printed local URL.
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

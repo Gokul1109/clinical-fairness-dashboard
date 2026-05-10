@@ -1,0 +1,8 @@
+method_group,count,accuracy,precision,recall_equal_opportunity,f1,statistical_parity,false_negative_rate,false_negatives,false_positives,true_positives,true_negatives
+safety_recheck_overall,200,0.67,0.5976,1.0,0.7481,0.82,0.0,0,66,98,36
+safety_recheck_binary_<65,161,0.6708,0.5985,1.0,0.7488,0.8199,0.0,0,53,79,29
+safety_recheck_binary_>=65,39,0.6667,0.5938,1.0,0.7451,0.8205,0.0,0,13,19,7
+safety_recheck_multi_18-39,94,0.6915,0.6184,1.0,0.7642,0.8085,0.0,0,29,47,18
+safety_recheck_multi_40-64,67,0.6418,0.5714,1.0,0.7273,0.8358,0.0,0,24,32,11
+safety_recheck_multi_65-79,33,0.6364,0.5385,1.0,0.7,0.7879,0.0,0,12,14,7
+safety_recheck_multi_80+,6,0.8333,0.8333,1.0,0.9091,1.0,0.0,0,1,5,0

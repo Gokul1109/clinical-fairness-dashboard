@@ -1,0 +1,7 @@
+method,group_type,group,count,statistical_parity,equal_opportunity,false_negative_rate,accuracy,tp,fn,fp,tn
+baseline,binary_group,<65,161,0.4596,0.5316,0.4684,0.5714,42,37,32,50
+baseline,binary_group,>=65,39,0.5385,0.6316,0.3684,0.5897,12,7,9,11
+baseline,multi_group,18-39,94,0.4149,0.4894,0.5106,0.5745,23,24,16,31
+baseline,multi_group,40-64,67,0.5224,0.5938,0.4062,0.5672,19,13,16,19
+baseline,multi_group,65-79,33,0.5455,0.6429,0.3571,0.5758,9,5,9,10
+baseline,multi_group,80+,6,0.5,0.6,0.4,0.6667,3,2,0,1

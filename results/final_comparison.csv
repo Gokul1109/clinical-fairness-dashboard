@@ -1,0 +1,5 @@
+method_group,count,accuracy,precision,recall_equal_opportunity,f1,statistical_parity,false_negative_rate,false_negatives,false_positives,true_positives,true_negatives
+baseline_llm,200,0.575,0.5684,0.551,0.5596,0.475,0.449,44,41,54,61
+safety_recheck_postprocessing,200,0.67,0.5976,1.0,0.7481,0.82,0.0,0,66,98,36
+naive_balancing,100,0.58,0.5455,0.6383,0.5882,0.55,0.3617,17,25,30,28
+fairness_constrained_postprocessing,200,0.57,0.5625,0.551,0.5567,0.48,0.449,44,42,54,60
